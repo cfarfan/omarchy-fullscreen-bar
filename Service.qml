@@ -6,8 +6,8 @@ import QtQuick
 import qs.Commons
 import qs.Commons as Commons
 
-// macOS-style title bar for full-screen windows: while a window is full screen
-// in a Space of its own (~/.config/hypr/mac-spaces.lua tags those "mac-space"),
+// A title bar for full-screen windows: while a window is full screen in a
+// Space of its own (omarchy-spaces' fullscreen.lua tags those "space-fullscreen"),
 // a few invisible pixels wait along the top of its screen. Touching them slides
 // down a bar with the window's title, exit full screen and close. Games and
 // videos that go full screen by themselves carry no tag and are left alone.
@@ -30,12 +30,12 @@ Item {
     return /^0x[0-9a-f]+$/i.test(address) ? address : ""
   }
 
-  function isMacSpace(toplevel) {
+  function isSpaceFullscreen(toplevel) {
     var ipc = toplevel ? toplevel.lastIpcObject : null
     if (!ipc || (Number(ipc.fullscreen) & 2) === 0) return false
     var tags = ipc.tags || []
     for (var i = 0; i < tags.length; i++) {
-      if (String(tags[i]).indexOf("mac-space") === 0) return true
+      if (String(tags[i]).indexOf("space-fullscreen") === 0) return true
     }
     return false
   }
@@ -46,7 +46,7 @@ Item {
     if (!workspace) return null
     var list = workspace.toplevels ? workspace.toplevels.values : []
     for (var i = 0; i < list.length; i++) {
-      if (root.isMacSpace(list[i])) return list[i]
+      if (root.isSpaceFullscreen(list[i])) return list[i]
     }
     return null
   }
@@ -54,7 +54,7 @@ Item {
   function exitFullscreen(toplevel) {
     var address = root.addressOf(toplevel)
     if (!address) return
-    exitProcess.command = ["hyprctl", "eval", "o.mac_fullscreen(\"" + address + "\")"]
+    exitProcess.command = ["hyprctl", "eval", "o.space_fullscreen(\"" + address + "\")"]
     exitProcess.running = true
   }
 

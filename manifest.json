@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "cfarfan.fullscreen-bar",
   "name": "Full screen bar",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "cfarfan",
-  "description": "Push the pointer to the top of a full-screen window to reveal its title, exit full screen and close, like macOS",
+  "description": "Push the pointer to the top of a full-screen window to reveal its title, exit full screen and close",
   "kinds": [
     "service"
   ],
